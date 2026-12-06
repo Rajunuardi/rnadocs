@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="description" content="RNADocs: gabung, kecilkan, dan ubah file PDF dan foto langsung di HP atau komputer kamu. File tidak dikirim ke mana pun." />
+  <title>RNADocs — Olah PDF dan Foto Tanpa Upload</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="libs/pdf.min.js"></script>
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script src="libs/pdf-lib.min.js"></script>
+  <script src="libs/jszip.min.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#konten">Langsung ke isi halaman</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="RNADocs, kembali ke halaman awal">
+      <span class="brand-logo" aria-hidden="true">R</span>
+      <span class="brand-name">RNADocs</span>
+    </a>
+
+    <div class="top-actions">
+      <p class="safe-pill"><span class="dot" aria-hidden="true"></span> File tidak dikirim ke internet</p>
+      <button type="button" class="btn-outline" id="openTextToolBtn">Ketik teks jadi PDF</button>
+    </div>
+  </header>
+
+  <main class="container" id="konten">
+
+    <!-- ========== HALAMAN AWAL ========== -->
+    <section class="hero-upload" id="uploadStage" aria-labelledby="judulAwal">
+
+      <div class="hero-text">
+        <h2 id="judulAwal">Olah PDF dan foto dengan mudah</h2>
+        <p>Gabung, kecilkan, atau ubah file kamu. Semuanya dikerjakan di perangkat kamu sendiri.</p>
+      </div>
+
+      <div class="drop-card" id="mainDropzone" role="button" tabindex="0" aria-label="Pilih file dari perangkat">
+        <input type="file" id="mainFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple hidden />
+        <input type="file" id="appendFileInput" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" multiple hidden />
+
+        <div class="drop-circle" aria-hidden="true">
+          <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0-12L8 8m4-4l4 4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+          </svg>
+        </div>
+
+        <h3>Pilih file, atau tarik ke sini</h3>
+        <p>PDF, JPG, PNG, WebP, dan foto iPhone (HEIC). Boleh banyak sekaligus.</p>
+        <button type="button" class="btn-primary-lg">Pilih file</button>
+      </div>
+
+      <ol class="steps-inline" aria-label="Cara pakai">
+        <li><b>1</b> Pilih file</li>
+        <li><b>2</b> Pilih mau diapakan</li>
+        <li><b>3</b> Unduh hasilnya</li>
+      </ol>
+
+      <ul class="quick-list" aria-label="Yang bisa dilakukan">
+        <li><span aria-hidden="true">📑</span> Gabung PDF</li>
+        <li><span aria-hidden="true">📉</span> Kecilkan ukuran</li>
+        <li><span aria-hidden="true">🖼️</span> Foto jadi PDF</li>
+        <li><span aria-hidden="true">🔁</span> HEIC jadi JPG</li>
+        <li><span aria-hidden="true">📝</span> Salin tulisan dari foto</li>
+      </ul>
+    </section>
+
+    <!-- ========== RUANG KERJA ========== -->
+    <section class="smart-workspace" id="workspaceStage" style="display:none;" aria-label="Ruang kerja">
+      <div class="file-summary-bar">
+        <div class="file-summary-info">
+          <span class="file-type-tag" id="detectedTypeTag">FILE</span>
+          <div>
+            <strong id="summaryTitle">Nama file</strong>
+            <span id="summarySub">Detail ukuran</span>
+          </div>
+        </div>
+        <div class="bar-btns">
+          <button type="button" class="btn-outline" id="addMoreBtn">Tambah file</button>
+          <button type="button" class="btn-reset" id="changeFileBtn">Mulai dari awal</button>
+        </div>
+      </div>
+
+      <h2 class="workspace-title">Mau diapakan file ini?</h2>
+      <div class="action-cards" id="smartActionGrid"></div>
+
+      <div class="tool-box" id="activeToolBox" style="display:none;"></div>
+
+      <div class="progress-box" id="progressBox" hidden aria-live="polite">
+        <div class="progress-top">
+          <span id="progressText">Memulai...</span>
+          <button type="button" class="btn-reset" id="cancelBtn">Batalkan</button>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+      </div>
+
+      <div class="result-banner" id="finalResultBox" style="display:none;" aria-live="polite"></div>
+    </section>
+
+    <!-- ========== KETIK TEKS JADI PDF ========== -->
+    <section class="tool-box" id="textToolBox" style="display:none;" aria-labelledby="judulTeks">
+      <div class="box-head">
+        <h3 id="judulTeks">Ketik teks jadi PDF</h3>
+        <button type="button" class="btn-reset" id="closeTextToolBtn">Tutup</button>
+      </div>
+
+      <label class="field-label" for="plainPdfName">Nama file</label>
+      <input type="text" id="plainPdfName" value="Catatan_RNADocs" placeholder="Contoh: Surat_Izin" />
+
+      <label class="field-label" for="plainTextInput">Isi tulisan</label>
+      <textarea id="plainTextInput" rows="8" placeholder="Ketik atau tempel tulisan kamu di sini."></textarea>
+
+      <button type="button" class="btn-primary-lg btn-block" id="savePlainTextPdf">Simpan dan unduh PDF</button>
+    </section>
+
+  </main>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "RNADocs — Olah PDF dan Foto Tanpa Upload",
+  "short_name": "RNADocs",
+  "description": "Gabung, kecilkan, dan ubah file PDF dan foto langsung di perangkat kamu. File tidak dikirim ke internet.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2F6FF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232A5FEB'/%3E%3Ctext x='50' y='64' font-family='sans-serif' font-weight='bold' font-size='34' fill='%23FFFFFF' text-anchor='middle'%3ERNA%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
